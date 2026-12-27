@@ -1,4 +1,4 @@
-﻿/*
+/*
 кстати лол 90% проекта написал Claude и ChatGPT, Copilot Code
 а я сижу блять на табуретке это всё пишу  , и мне за это платят, а они просто сидят и пишут код, и им за это не платят
 
@@ -39,7 +39,7 @@ namespace ModMenu
     {
         private bool showMenu = false;
 
-        private Rect windowRect = new Rect(100, 100, 450, 350);
+        private Rect windowRect = new Rect(100, 100, 300, 230);
 
         private void Update()
         {
@@ -89,11 +89,14 @@ namespace ModMenu
 
             GUILayout.Space(10);
 
+            // Give money
+            GUILayout.BeginHorizontal();
+
             input1 = GUILayout.TextField(input1);
 
             input1 = new string(input1.Where(char.IsDigit).ToArray());
 
-            if (GUILayout.Button("give money"))
+            if (GUILayout.Button("give money", GUILayout.Width(120)))
             {
                 if (int.TryParse(input1, out int amount))
                 {
@@ -105,13 +108,16 @@ namespace ModMenu
                 }
             }
 
-            GUILayout.Space(10);
+            GUILayout.EndHorizontal();
+
+            // Give metacoins
+            GUILayout.BeginHorizontal();
 
             input2 = GUILayout.TextField(input2);
 
             input2 = new string(input2.Where(char.IsDigit).ToArray());
 
-            if (GUILayout.Button("give metacoins (only you)"))
+            if (GUILayout.Button("give metacoins", GUILayout.Width(120)))
             {
                 if (int.TryParse(input2, out int value))
                 {
@@ -123,6 +129,8 @@ namespace ModMenu
                 }
             }
 
+            GUILayout.EndHorizontal();
+
             GUILayout.Space(10);
 
             if (GUILayout.Button(Class1.PLUGINGodMode ? "God mode ON" : "God mode OFF"))
@@ -130,7 +138,7 @@ namespace ModMenu
                 Class1.PLUGINGodMode = !Class1.PLUGINGodMode;
             }
 
-            if (GUILayout.Button(Class1.PLUGININFOXYGEN ? "Disable Using Oxygen" : "Enable Using Oxygen"))
+            if (GUILayout.Button(Class1.PLUGININFOXYGEN ? "Enable Using Oxygen" : "Disable Using Oxygen"))
             {
                 Class1.PLUGININFOXYGEN = !Class1.PLUGININFOXYGEN;
             }
@@ -141,10 +149,10 @@ namespace ModMenu
             {
                 showMenu = false;
             }
-            GUILayout.Space(10);
-
+            GUILayout.Space(2);
+            GUI.skin.label.fontSize = 10;
             GUILayout.Label("https://github.com/CandyFursona/Content-Warning-Patch");
-
+            GUI.skin.label.fontSize = 14;
             GUI.DragWindow(new Rect(0, 0, 10000, 25));
         }
     }
